@@ -246,20 +246,22 @@ class OperationRequestBody
     }
 
     /**
-     * Returns new Schema instance with required properties
+     * Returns a copy of the referenced Schema whose required list holds only the properties this route requires
+     * beyond the schema's own required list, which the referenced schema already declares.
      *
      * @param \SwaggerBake\Lib\OpenApi\Schema $schema instance of Schema
      * @return \SwaggerBake\Lib\OpenApi\Schema
      */
     private function getSchemaWithRequiredProperties(Schema $schema): Schema
     {
-        $newSchema = clone $schema;
+        $schemaRequired = $schema->getRequired();
+        $newSchema = (clone $schema)->setRequired([]);
         $isUpdate = count(array_intersect($this->route->getMethods(), ['PATCH'])) >= 1;
         $isCreate = count(array_intersect($this->route->getMethods(), ['POST', 'PUT'])) >= 1;
 
         /** @var \SwaggerBake\Lib\OpenApi\SchemaProperty|\SwaggerBake\Lib\OpenApi\Schema $property */
         foreach ($newSchema->getProperties() as $property) {
-            if ($property instanceof SchemaProperty) {
+            if ($property instanceof SchemaProperty && !in_array($property->getName(), $schemaRequired, true)) {
                 if ($isUpdate && $property->isRequirePresenceOnUpdate()) {
                     $newSchema->pushRequired($property->getName());
                 } elseif ($isCreate && $property->isRequirePresenceOnCreate()) {

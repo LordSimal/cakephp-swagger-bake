@@ -275,6 +275,12 @@ class OperationRequestBodyTest extends TestCase
 
         $this->assertInstanceOf(Schema::class, $content->getSchema());
         $this->assertEquals('#/components/schemas/Pet', $content->getSchema()->getRefPath());
+        // Pet's own required list (id, name) is declared by the referenced schema and not repeated
+        $this->assertSame(
+            ['allOf' => [['$ref' => '#/components/schemas/Pet']]],
+            $content->toArray()['schema'],
+        );
+        $this->assertSame(['id' => 'id', 'name' => 'name'], $swagger->getSchemaByName('Pet')->getRequired());
     }
 
     public function test_crud_and_annotation(): void
