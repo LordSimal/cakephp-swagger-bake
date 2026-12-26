@@ -18,7 +18,7 @@ class Department extends Entity
     /**
      * @inheritDoc
      */
-    protected array $_accessible = [
+    protected array $patchable = [
         'name' => true,
         'department_employees' => true,
     ];

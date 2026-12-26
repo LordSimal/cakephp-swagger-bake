@@ -83,7 +83,7 @@ class Path implements JsonSerializable
      * @param string $resource Resource
      * @return $this
      */
-    public function setResource(string $resource)
+    public function setResource(string $resource): static
     {
         $this->resource = $resource;
 
@@ -102,7 +102,7 @@ class Path implements JsonSerializable
      * @param array<\SwaggerBake\Lib\OpenApi\Operation> $operations Array of Operation
      * @return $this
      */
-    public function setOperations(array $operations)
+    public function setOperations(array $operations): static
     {
         $this->operations = [];
         foreach ($operations as $operation) {
@@ -116,7 +116,7 @@ class Path implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\Operation $operation Operation
      * @return $this
      */
-    public function pushOperation(Operation $operation)
+    public function pushOperation(Operation $operation): static
     {
         $httpMethod = strtolower($operation->getHttpMethod());
         $this->operations[$httpMethod] = $operation;
@@ -136,7 +136,7 @@ class Path implements JsonSerializable
      * @param string|null $ref Ref
      * @return $this
      */
-    public function setRef(?string $ref)
+    public function setRef(?string $ref): static
     {
         $this->ref = $ref;
 
@@ -155,7 +155,7 @@ class Path implements JsonSerializable
      * @param string|null $summary Summary
      * @return $this
      */
-    public function setSummary(?string $summary)
+    public function setSummary(?string $summary): static
     {
         $this->summary = $summary;
 
@@ -174,7 +174,7 @@ class Path implements JsonSerializable
      * @param string|null $description Description
      * @return $this
      */
-    public function setDescription(?string $description)
+    public function setDescription(?string $description): static
     {
         $this->description = $description;
 
@@ -193,7 +193,7 @@ class Path implements JsonSerializable
      * @param array<string> $tags A list of OpenApi tags
      * @return $this
      */
-    public function setTags(array $tags)
+    public function setTags(array $tags): static
     {
         $this->tags = $tags;
 

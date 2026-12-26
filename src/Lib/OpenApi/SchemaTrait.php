@@ -26,7 +26,7 @@ trait SchemaTrait
      * @param string|null $type Type
      * @return $this
      */
-    public function setType(?string $type)
+    public function setType(?string $type): static
     {
         if ($type !== null && !in_array($type, OpenApiDataType::TYPES)) {
             throw new InvalidArgumentException(
@@ -52,7 +52,7 @@ trait SchemaTrait
      * @param string $name Name
      * @return $this
      */
-    public function setName(string $name)
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -71,7 +71,7 @@ trait SchemaTrait
      * @param string|null $format Format
      * @return $this
      */
-    public function setFormat(?string $format)
+    public function setFormat(?string $format): static
     {
         $this->format = $format;
 
@@ -90,7 +90,7 @@ trait SchemaTrait
      * @param ?string $description Description
      * @return $this
      */
-    public function setDescription(?string $description)
+    public function setDescription(?string $description): static
     {
         $this->description = $description;
 
@@ -109,7 +109,7 @@ trait SchemaTrait
      * @param array $enum Enumerated list
      * @return $this
      */
-    public function setEnum(array $enum)
+    public function setEnum(array $enum): static
     {
         $this->enum = $enum;
 

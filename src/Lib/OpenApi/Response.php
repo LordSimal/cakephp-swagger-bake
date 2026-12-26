@@ -58,7 +58,7 @@ class Response implements JsonSerializable
      * @param string|int $code Http status code
      * @return $this
      */
-    public function setCode(string|int $code)
+    public function setCode(string|int $code): static
     {
         $this->code = (string)$code;
 
@@ -77,7 +77,7 @@ class Response implements JsonSerializable
      * @param string $description Description
      * @return $this
      */
-    public function setDescription(string $description)
+    public function setDescription(string $description): static
     {
         $this->description = $description;
 
@@ -107,7 +107,7 @@ class Response implements JsonSerializable
      * @param array<\SwaggerBake\Lib\OpenApi\Content> $contents Content
      * @return $this
      */
-    public function setContent(array $contents)
+    public function setContent(array $contents): static
     {
         $this->content = $contents;
 
@@ -120,7 +120,7 @@ class Response implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\Content $content Content
      * @return $this
      */
-    public function pushContent(Content $content)
+    public function pushContent(Content $content): static
     {
         $this->content[$content->getMimeType()] = $content;
 

@@ -54,26 +54,24 @@ class OperationRequestBodyTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [
 
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
                         $this->mockReflectionAttribute(OpenApiForm::class, [
                             'name' => 'test',
                             'type' => 'string',
                             'isRequired' => false,
                         ])
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
 
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
 
-                    ]),
-                )
-            );
+                    ],
+                );
 
         $operationRequestBody = new OperationRequestBody(
             $swagger,
@@ -117,24 +115,22 @@ class OperationRequestBodyTest extends TestCase
                 ->method(
                     'getAttributes'
                 )
-                ->will(
-                    $this->onConsecutiveCalls(
-                        $this->returnValue([
+                ->willReturnOnConsecutiveCalls(
+                        [
 
-                        ]),
-                        $this->returnValue([
+                        ],
+                        [
 
-                        ]),
-                        $this->returnValue([
+                        ],
+                        [
                             $this->mockReflectionAttribute(OpenApiDto::class, [
                                 'class' => $class,
                             ])
-                        ]),
-                        $this->returnValue([
+                        ],
+                        [
 
-                        ]),
-                    )
-                );
+                        ],
+                    );
 
             $operationRequestBody = new OperationRequestBody(
                 $swagger,
@@ -174,24 +170,22 @@ class OperationRequestBodyTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [
 
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
 
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
 
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
                         $this->mockReflectionAttribute(OpenApiRequestBody::class, [
                             'ignoreCakeSchema' => true,
                         ])
-                    ]),
-                )
-            );
+                    ],
+                );
 
         $operationRequestBody = new OperationRequestBody(
             $swagger,
@@ -209,7 +203,7 @@ class OperationRequestBodyTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', [
+            $builder->resources('Employees', options: [
                 'only' => ['create']
             ]);
         });
@@ -243,24 +237,22 @@ class OperationRequestBodyTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [
                         $this->mockReflectionAttribute(OpenApiRequestBody::class, [
                             'ref' => '#/components/schema/Pet',
                         ])
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
 
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
 
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
 
-                    ]),
-                )
-            );
+                    ],
+                );
 
         $operationRequestBody = new OperationRequestBody(
             $swagger,
@@ -287,7 +279,7 @@ class OperationRequestBodyTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', [
+            $builder->resources('Employees', options: [
                 'only' => ['create']
             ]);
         });
@@ -321,18 +313,16 @@ class OperationRequestBodyTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([]),
-                    $this->returnValue([]),
-                    $this->returnValue([]),
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [],
+                    [],
+                    [],
+                    [
                         $this->mockReflectionAttribute(OpenApiRequestBody::class, [
                             'description' => $desc = 'test',
                         ])
-                    ]),
-                )
-            );
+                    ],
+                );
 
         $operationRequestBody = new OperationRequestBody(
             $swagger,
@@ -353,7 +343,7 @@ class OperationRequestBodyTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', [
+            $builder->resources('Employees', options: [
                 'only' => ['create']
             ]);
         });

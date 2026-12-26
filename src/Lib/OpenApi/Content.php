@@ -72,7 +72,7 @@ class Content implements JsonSerializable
      * @param string $mimeType Mime type e.g. application/json, application/xml, etc...
      * @return $this
      */
-    public function setMimeType(string $mimeType)
+    public function setMimeType(string $mimeType): static
     {
         $this->mimeType = $mimeType;
 
@@ -93,7 +93,7 @@ class Content implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\Schema|string $schema Schema
      * @return $this
      */
-    public function setSchema(Schema|string $schema)
+    public function setSchema(Schema|string $schema): static
     {
         $this->schema = $schema;
 

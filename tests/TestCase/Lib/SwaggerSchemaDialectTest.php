@@ -5,7 +5,7 @@ namespace SwaggerBake\Test\TestCase\Lib;
 use Cake\Routing\Router;
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Validator;
-use MixerApi\Core\Model\ModelProperty;
+use SwaggerBake\Lib\Model\ModelProperty;
 use PHPUnit\Framework\Attributes\DataProvider;
 use SwaggerBake\Lib\Configuration;
 use SwaggerBake\Lib\Model\ModelScanner;

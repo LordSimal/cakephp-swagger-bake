@@ -26,10 +26,9 @@ class OperationQueryParameterTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([]),
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [],
+                    [
                         $this->mockReflectionAttribute(OpenApiQueryParam::class, [
                             'name' => 'testName',
                             'type' => 'string',
@@ -41,10 +40,9 @@ class OperationQueryParameterTest extends TestCase
                             'format' => 'date-time',
                             'example' => 'test example'
                         ])
-                    ]),
-                    $this->returnValue([]),
-                )
-            );
+                    ],
+                    [],
+                );
 
         $operationQueryParam = new OperationQueryParameter(
             operation: (new Operation('hello', 'get'))->setHttpMethod('GET'),
@@ -74,12 +72,11 @@ class OperationQueryParameterTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [
                         $this->mockReflectionAttribute(OpenApiPaginator::class, [])
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
                         $this->mockReflectionAttribute(OpenApiQueryParam::class, [
                             'name' => 'testName',
                             'type' => 'string',
@@ -91,14 +88,13 @@ class OperationQueryParameterTest extends TestCase
                             'format' => 'date-time',
                             'example' => 'test example'
                         ])
-                    ]),
-                    $this->returnValue([
+                    ],
+                    [
                         $this->mockReflectionAttribute(OpenApiDto::class, [
                             'class' => '\SwaggerBakeTest\App\Dto\EmployeeDataRequest',
                         ])
-                    ]),
-                )
-            );
+                    ],
+                );
 
         $operationQueryParam = new OperationQueryParameter(
             operation: (new Operation('hello', 'get'))->setHttpMethod('GET'),
@@ -121,17 +117,15 @@ class OperationQueryParameterTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [
                         $this->mockReflectionAttribute(OpenApiPaginator::class, [
                             'sortEnum' => $enums,
                         ]),
-                    ]),
-                    $this->returnValue([]),
-                    $this->returnValue([])
-                )
-            );
+                    ],
+                    [],
+                    []
+                );
 
         $operationQueryParam = new OperationQueryParameter(
             operation: new Operation('hello', 'get'),
@@ -151,17 +145,15 @@ class OperationQueryParameterTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [
                         $this->mockReflectionAttribute(OpenApiPaginator::class, [
                             'useSortTextInput' => true,
                         ]),
-                    ]),
-                    $this->returnValue([]),
-                    $this->returnValue([])
-                )
-            );
+                    ],
+                    [],
+                    []
+                );
 
         $operationQueryParam = new OperationQueryParameter(
             operation: new Operation('hello', 'get'),
@@ -180,15 +172,13 @@ class OperationQueryParameterTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [
                         $this->mockReflectionAttribute(OpenApiPaginator::class, []),
-                    ]),
-                    $this->returnValue([]),
-                    $this->returnValue([])
-                )
-            );
+                    ],
+                    [],
+                    []
+                );
 
         $controller = new PaginationTestController(ServerRequestFactory::fromGlobals());
         $controller->setPaginate(['sortableFields' => ['test']]);
@@ -214,17 +204,15 @@ class OperationQueryParameterTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([]),
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [],
+                    [
                         $this->mockReflectionAttribute(OpenApiQueryParam::class, [
                             'ref' => $ref,
                         ])
-                    ]),
-                    $this->returnValue([])
-                )
-            );
+                    ],
+                    []
+                );
 
         $operationQueryParam = new OperationQueryParameter(
             new Operation('hello', 'get'),
@@ -250,17 +238,15 @@ class OperationQueryParameterTest extends TestCase
             ->method(
                 'getAttributes'
             )
-            ->will(
-                $this->onConsecutiveCalls(
-                    $this->returnValue([]),
-                    $this->returnValue([]),
-                    $this->returnValue([
+            ->willReturnOnConsecutiveCalls(
+                    [],
+                    [],
+                    [
                         $this->mockReflectionAttribute(OpenApiDto::class, [
                             'class' => '\SwaggerBakeTest\App\Dto\Nope',
                         ])
-                    ]),
-                )
-            );
+                    ],
+                );
 
         (new OperationQueryParameter(
             operation: (new Operation('hello', 'get'))->setHttpMethod('GET'),

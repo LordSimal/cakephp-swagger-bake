@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SwaggerBake\Lib\Schema;
 
 use Cake\Validation\Validator;
-use MixerApi\Core\Model\ModelProperty;
 use phpDocumentor\Reflection\DocBlock;
 use phpDocumentor\Reflection\DocBlock\Tags\Property as PropertyTag;
+use SwaggerBake\Lib\Model\ModelProperty;
 use SwaggerBake\Lib\OpenApi\SchemaProperty;
 use SwaggerBake\Lib\Utility\DataTypeConversion;
 
@@ -31,7 +31,7 @@ class SchemaPropertyFactory
     /**
      * Creates an instance of SchemaProperty
      *
-     * @param \MixerApi\Core\Model\ModelProperty $property ModelProperty
+     * @param \SwaggerBake\Lib\Model\ModelProperty $property ModelProperty
      * @return \SwaggerBake\Lib\OpenApi\SchemaProperty
      */
     public function create(ModelProperty $property): SchemaProperty
@@ -79,7 +79,7 @@ class SchemaPropertyFactory
     }
 
     /**
-     * @param \MixerApi\Core\Model\ModelProperty $property instance of ModelProperty
+     * @param \SwaggerBake\Lib\Model\ModelProperty $property instance of ModelProperty
      * @return \phpDocumentor\Reflection\DocBlock\Tags\Property|null
      */
     private function findPropertyTag(ModelProperty $property): ?PropertyTag

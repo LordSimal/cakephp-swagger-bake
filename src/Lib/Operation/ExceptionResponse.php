@@ -44,7 +44,7 @@ class ExceptionResponse
      * @param \phpDocumentor\Reflection\DocBlock\Tags\Throws $throw The exception to be thrown
      * @return $this
      */
-    public function build(Throws $throw)
+    public function build(Throws $throw): static
     {
         $exceptionFqn = $throw->getType()->__toString();
 
@@ -69,8 +69,8 @@ class ExceptionResponse
 
         if ($reflection) {
             $instance = $reflection->newInstanceWithoutConstructor();
-            if ($reflection->hasProperty('_defaultCode')) {
-                $reflectedProperty = $reflection->getProperty('_defaultCode');
+            if ($reflection->hasProperty('defaultCode')) {
+                $reflectedProperty = $reflection->getProperty('defaultCode');
                 $httpCode = (string)$reflectedProperty->getValue($instance);
             } elseif ($instance instanceof CakeException && $instance->getCode() > 0) {
                 $httpCode = (string)$instance->getCode();

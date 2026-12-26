@@ -102,7 +102,7 @@ class Parameter implements JsonSerializable
      * @param string $ref a ref string such (e.g. #/x-my-project/components/parameters/my-header)
      * @return $this
      */
-    public function setRef(string $ref)
+    public function setRef(string $ref): static
     {
         $this->ref = $ref;
 
@@ -121,7 +121,7 @@ class Parameter implements JsonSerializable
      * @param string $name Name
      * @return $this
      */
-    public function setName(string $name)
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -140,7 +140,7 @@ class Parameter implements JsonSerializable
      * @param string $in In
      * @return $this
      */
-    public function setIn(string $in)
+    public function setIn(string $in): static
     {
         $in = strtolower($in);
         if (!in_array($in, self::IN)) {
@@ -163,7 +163,7 @@ class Parameter implements JsonSerializable
      * @param string $description Description
      * @return $this
      */
-    public function setDescription(string $description)
+    public function setDescription(string $description): static
     {
         $this->description = $description;
 
@@ -182,7 +182,7 @@ class Parameter implements JsonSerializable
      * @param bool $required Is required
      * @return $this
      */
-    public function setRequired(bool $required)
+    public function setRequired(bool $required): static
     {
         $this->required = $required;
 
@@ -201,7 +201,7 @@ class Parameter implements JsonSerializable
      * @param bool $deprecated Deprecated
      * @return $this
      */
-    public function setDeprecated(bool $deprecated)
+    public function setDeprecated(bool $deprecated): static
     {
         $this->deprecated = $deprecated;
 
@@ -220,7 +220,7 @@ class Parameter implements JsonSerializable
      * @param bool $allowEmptyValue Allow empty
      * @return $this
      */
-    public function setAllowEmptyValue(bool $allowEmptyValue)
+    public function setAllowEmptyValue(bool $allowEmptyValue): static
     {
         $this->allowEmptyValue = $allowEmptyValue;
 
@@ -239,7 +239,7 @@ class Parameter implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\Schema $schema Schema
      * @return $this
      */
-    public function setSchema(Schema $schema)
+    public function setSchema(Schema $schema): static
     {
         $this->schema = $schema;
 
@@ -258,7 +258,7 @@ class Parameter implements JsonSerializable
      * @param bool $explode Explode
      * @return $this
      */
-    public function setExplode(bool $explode)
+    public function setExplode(bool $explode): static
     {
         $this->explode = $explode;
 
@@ -277,7 +277,7 @@ class Parameter implements JsonSerializable
      * @param string $style Style
      * @return $this
      */
-    public function setStyle(string $style)
+    public function setStyle(string $style): static
     {
         $this->style = $style;
 
@@ -296,7 +296,7 @@ class Parameter implements JsonSerializable
      * @param bool $allowReserved Allow reserved
      * @return $this
      */
-    public function setAllowReserved(bool $allowReserved)
+    public function setAllowReserved(bool $allowReserved): static
     {
         $this->allowReserved = $allowReserved;
 
@@ -315,7 +315,7 @@ class Parameter implements JsonSerializable
      * @param mixed $example Example
      * @return $this
      */
-    public function setExample(mixed $example)
+    public function setExample(mixed $example): static
     {
         $this->example = $example;
 

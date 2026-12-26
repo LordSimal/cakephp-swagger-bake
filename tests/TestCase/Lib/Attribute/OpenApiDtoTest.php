@@ -49,7 +49,7 @@ class OpenApiDtoTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', [
+            $builder->resources('Employees', options: [
                 'only' => ['dtoQuery'],
                 'map' => [
                     'dtoQuery' => [
@@ -80,7 +80,7 @@ class OpenApiDtoTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', [
+            $builder->resources('Employees', options: [
                 'only' => ['dtoPost'],
                 'map' => [
                     'dtoPost' => [
@@ -112,7 +112,7 @@ class OpenApiDtoTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', [
+            $builder->resources('Employees', options: [
                 'only' => ['modellessFormPost'],
                 'map' => [
                     'modellessFormPost' => [
@@ -155,7 +155,7 @@ class OpenApiDtoTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', [
+            $builder->resources('Employees', options: [
                 'only' => ['modellessFormGet'],
                 'map' => [
                     'modellessFormGet' => [

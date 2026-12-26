@@ -13,7 +13,7 @@ class Employee extends Entity
     /**
      * @inheritDoc
      */
-    protected array $_accessible = [
+    protected array $patchable = [
         'first_name' => true,
         'last_name' => true,
         'gender' => true,
@@ -26,7 +26,7 @@ class Employee extends Entity
     /**
      * @inheritDoc
      */
-    protected array $_hidden = [
+    protected array $hidden = [
         'hide', 'write'
     ];
 }

@@ -6,7 +6,7 @@ use Cake\Controller\Controller;
 use Cake\Datasource\ConnectionManager;
 use Cake\Http\ServerRequestFactory;
 use Cake\TestSuite\TestCase;
-use MixerApi\Core\Model\ModelFactory;
+use SwaggerBake\Lib\Model\ModelFactory;
 use SwaggerBake\Lib\Model\ModelDecorator;
 use SwaggerBake\Lib\OpenApi\Schema;
 use SwaggerBake\Lib\OpenApi\SchemaProperty;

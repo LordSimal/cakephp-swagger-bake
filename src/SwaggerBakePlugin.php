@@ -4,10 +4,13 @@ declare(strict_types=1);
 namespace SwaggerBake;
 
 use Cake\Console\CommandCollection;
+use Cake\Container\ContainerInterface;
 use Cake\Core\BasePlugin;
-use Cake\Core\ContainerInterface;
 use Cake\Core\PluginApplicationInterface;
-use SwaggerBake\Command as Commands;
+use SwaggerBake\Command\BakeCommand;
+use SwaggerBake\Command\InstallCommand;
+use SwaggerBake\Command\ModelCommand;
+use SwaggerBake\Command\RouteCommand;
 use SwaggerBake\Lib\ExtensionLoader;
 use SwaggerBake\Lib\Service\InstallerService;
 use SwaggerBake\Lib\Service\OpenApiBakerService;
@@ -15,9 +18,9 @@ use SwaggerBake\Lib\Service\OpenApiControllerService;
 
 class SwaggerBakePlugin extends BasePlugin
 {
-    protected bool $routes = false;
+    protected bool $routesEnabled = false;
 
-    protected bool $middleware = false;
+    protected bool $middlewareEnabled = false;
 
     /**
      * @inheritDoc
@@ -32,10 +35,10 @@ class SwaggerBakePlugin extends BasePlugin
      */
     public function console(CommandCollection $commands): CommandCollection
     {
-        $commands->add('swagger routes', Commands\RouteCommand::class);
-        $commands->add('swagger bake', Commands\BakeCommand::class);
-        $commands->add('swagger models', Commands\ModelCommand::class);
-        $commands->add('swagger install', Commands\InstallCommand::class);
+        $commands->add('swagger routes', RouteCommand::class);
+        $commands->add('swagger bake', BakeCommand::class);
+        $commands->add('swagger models', ModelCommand::class);
+        $commands->add('swagger install', InstallCommand::class);
 
         return $commands;
     }
@@ -54,11 +57,11 @@ class SwaggerBakePlugin extends BasePlugin
             $container->add(InstallerService::class);
 
             $container
-                ->add(Commands\BakeCommand::class)
+                ->add(BakeCommand::class)
                 ->addArgument(OpenApiBakerService::class);
 
             $container
-                ->add(Commands\InstallCommand::class)
+                ->add(InstallCommand::class)
                 ->addArgument(InstallerService::class);
         }
     }

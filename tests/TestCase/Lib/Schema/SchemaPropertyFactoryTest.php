@@ -4,7 +4,7 @@ namespace SwaggerBake\Test\TestCase\Lib\Schema;
 
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Validator;
-use MixerApi\Core\Model\ModelProperty;
+use SwaggerBake\Lib\Model\ModelProperty;
 use SwaggerBake\Lib\Schema\SchemaPropertyFactory;
 
 class SchemaPropertyFactoryTest extends TestCase

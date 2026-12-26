@@ -14,11 +14,9 @@ trait ReflectionAttributeTrait
             ->expects($this->once())
             ->method('getAttributes')
             ->with($class)
-            ->will(
-                $this->returnValue([
+            ->willReturn([
                     $this->mockReflectionAttribute($class, $arguments)
-                ])
-            );
+                ]);
 
         return $mockReflectionMethod;
     }

@@ -5,7 +5,7 @@ namespace SwaggerBake\Lib\Schema;
 
 use Cake\Validation\ValidationRule;
 use Cake\Validation\Validator;
-use MixerApi\Core\Model\ModelProperty;
+use SwaggerBake\Lib\Model\ModelProperty;
 use SwaggerBake\Lib\OpenApi\SchemaProperty;
 
 /**
@@ -38,7 +38,7 @@ class SchemaPropertyFormat
     /**
      * @param \Cake\Validation\Validator $validator Validator
      * @param \SwaggerBake\Lib\OpenApi\SchemaProperty $schemaProperty SchemaProperty
-     * @param \MixerApi\Core\Model\ModelProperty $property Property
+     * @param \SwaggerBake\Lib\Model\ModelProperty $property Property
      */
     public function __construct(
         private Validator $validator,
@@ -82,7 +82,7 @@ class SchemaPropertyFormat
             return false;
         }
 
-        if (!empty($validationRule->get('on'))) {
+        if (!empty($validationRule->on)) {
             return false;
         }
 

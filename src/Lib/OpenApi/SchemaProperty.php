@@ -170,7 +170,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param bool $readOnly Read Only
      * @return $this
      */
-    public function setReadOnly(bool $readOnly)
+    public function setReadOnly(bool $readOnly): static
     {
         $this->isReadOnly = $readOnly;
 
@@ -189,7 +189,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param bool $writeOnly Write Only
      * @return $this
      */
-    public function setWriteOnly(bool $writeOnly)
+    public function setWriteOnly(bool $writeOnly): static
     {
         $this->isWriteOnly = $writeOnly;
 
@@ -208,7 +208,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param bool $required Required
      * @return $this
      */
-    public function setRequired(bool $required)
+    public function setRequired(bool $required): static
     {
         $this->isRequired = $required;
 
@@ -227,7 +227,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param mixed $example An example value
      * @return $this
      */
-    public function setExample(mixed $example)
+    public function setExample(mixed $example): static
     {
         $this->example = $example;
 
@@ -246,7 +246,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param bool $requirePresenceOnCreate Require presence on create
      * @return $this
      */
-    public function setRequirePresenceOnCreate(bool $requirePresenceOnCreate)
+    public function setRequirePresenceOnCreate(bool $requirePresenceOnCreate): static
     {
         $this->requirePresenceOnCreate = $requirePresenceOnCreate;
 
@@ -265,7 +265,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param bool $requirePresenceOnUpdate Require presence on update
      * @return $this
      */
-    public function setRequirePresenceOnUpdate(bool $requirePresenceOnUpdate)
+    public function setRequirePresenceOnUpdate(bool $requirePresenceOnUpdate): static
     {
         $this->requirePresenceOnUpdate = $requirePresenceOnUpdate;
 
@@ -292,7 +292,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param array $items array of items
      * @return $this
      */
-    public function setItems(array $items)
+    public function setItems(array $items): static
     {
         $this->items = $items;
 
@@ -311,7 +311,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param string|null $refEntity Reference YAML schema such as #/components/schema/MyEntity
      * @return $this
      */
-    public function setRefEntity(?string $refEntity)
+    public function setRefEntity(?string $refEntity): static
     {
         $this->refEntity = $refEntity;
 
@@ -330,7 +330,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param bool $isHidden Is this property in Entity::_hidden?
      * @return $this
      */
-    public function setIsHidden(bool $isHidden)
+    public function setIsHidden(bool $isHidden): static
     {
         $this->isHidden = $isHidden;
 
@@ -349,7 +349,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param array $oneOf OpenAPI oneOf syntax
      * @return $this
      */
-    public function setOneOf(array $oneOf)
+    public function setOneOf(array $oneOf): static
     {
         $this->oneOf = $oneOf;
 
@@ -368,7 +368,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param array $anyOf OpenAPI anyOf syntax
      * @return $this
      */
-    public function setAnyOf(array $anyOf)
+    public function setAnyOf(array $anyOf): static
     {
         $this->anyOf = $anyOf;
 
@@ -387,7 +387,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @param array $allOf OpenAPI allOf syntax
      * @return $this
      */
-    public function setAllOf(array $allOf)
+    public function setAllOf(array $allOf): static
     {
         $this->allOf = $allOf;
 
@@ -409,7 +409,7 @@ class SchemaProperty implements JsonSerializable, SchemaInterface
      * @return $this
      * @throws \InvalidArgumentException When given a list instead of a schema
      */
-    public function setAdditionalProperties(array|bool|null $additionalProperties)
+    public function setAdditionalProperties(array|bool|null $additionalProperties): static
     {
         if (is_array($additionalProperties) && $additionalProperties !== [] && array_is_list($additionalProperties)) {
             throw new InvalidArgumentException(

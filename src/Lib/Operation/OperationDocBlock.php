@@ -5,6 +5,7 @@ namespace SwaggerBake\Lib\Operation;
 
 use phpDocumentor\Reflection\DocBlock;
 use phpDocumentor\Reflection\DocBlock\Tag;
+use phpDocumentor\Reflection\DocBlock\Tags\Throws;
 use SwaggerBake\Lib\Configuration;
 use SwaggerBake\Lib\OpenApi\Content;
 use SwaggerBake\Lib\OpenApi\Operation;
@@ -74,7 +75,7 @@ class OperationDocBlock
         }
 
         $throws = array_filter($this->doc->getTagsByName('throws'), function ($tag) {
-            return $tag instanceof DocBlock\Tags\Throws;
+            return $tag instanceof Throws;
         });
 
         foreach ($throws as $throw) {

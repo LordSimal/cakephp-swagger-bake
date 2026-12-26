@@ -64,7 +64,7 @@ class RequestBody implements JsonSerializable
      * @param string $description Description
      * @return $this
      */
-    public function setDescription(string $description)
+    public function setDescription(string $description): static
     {
         $this->description = $description;
 
@@ -83,7 +83,7 @@ class RequestBody implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\Content $content Content
      * @return $this
      */
-    public function pushContent(Content $content)
+    public function pushContent(Content $content): static
     {
         $this->content[$content->getMimeType()] = $content;
 
@@ -115,7 +115,7 @@ class RequestBody implements JsonSerializable
      * @param bool $required Required
      * @return $this
      */
-    public function setRequired(bool $required)
+    public function setRequired(bool $required): static
     {
         $this->required = $required;
 
@@ -134,7 +134,7 @@ class RequestBody implements JsonSerializable
      * @param bool $ignoreCakeSchema Ignore cake schema
      * @return $this
      */
-    public function setIgnoreCakeSchema(bool $ignoreCakeSchema)
+    public function setIgnoreCakeSchema(bool $ignoreCakeSchema): static
     {
         $this->ignoreCakeSchema = $ignoreCakeSchema;
 

@@ -19,7 +19,7 @@ class OpenApiPathParamTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('OperationPath', [
+            $builder->resources('OperationPath', options: [
                 'only' => ['pathParameter'],
                 'map' => [
                     'pathParameter' => [

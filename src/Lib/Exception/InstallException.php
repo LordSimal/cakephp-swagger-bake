@@ -31,7 +31,7 @@ class InstallException extends Exception
      *  the exception and continue with installation.
      * @return $this
      */
-    public function setQuestion(string $question)
+    public function setQuestion(string $question): static
     {
         $this->question = $question;
 

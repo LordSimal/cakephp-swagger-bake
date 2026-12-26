@@ -73,7 +73,7 @@ class OpenApiHeaderTest extends TestCase
     {
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', [
+            $builder->resources('Employees', options: [
                 'map' => [
                     'customGet' => [
                         'action' => 'customGet',

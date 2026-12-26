@@ -6,15 +6,16 @@ namespace SwaggerBake\Lib\Schema;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\Event;
 use Cake\Event\EventManager;
+use Cake\ORM\Table;
 use Cake\Validation\Validator;
 use Exception;
-use MixerApi\Core\Model\Model;
 use phpDocumentor\Reflection\DocBlock;
 use phpDocumentor\Reflection\DocBlockFactory;
 use ReflectionClass;
 use SwaggerBake\Lib\Attribute\AttributeFactory;
 use SwaggerBake\Lib\Attribute\OpenApiSchema;
 use SwaggerBake\Lib\Attribute\OpenApiSchemaProperty;
+use SwaggerBake\Lib\Model\Model;
 use SwaggerBake\Lib\Model\ModelDecorator;
 use SwaggerBake\Lib\OpenApi\Schema;
 use SwaggerBake\Lib\OpenApi\SchemaProperty;
@@ -90,7 +91,7 @@ class SchemaFactory
     }
 
     /**
-     * @param \MixerApi\Core\Model\Model $model Model instance
+     * @param \SwaggerBake\Lib\Model\Model $model Model instance
      * @param int $propertyType see public constants for options
      * @return \SwaggerBake\Lib\OpenApi\Schema
      */
@@ -123,7 +124,7 @@ class SchemaFactory
     }
 
     /**
-     * @param \MixerApi\Core\Model\Model $model Model
+     * @param \SwaggerBake\Lib\Model\Model $model Model
      * @param int $propertyType see public constants for options
      * @param \phpDocumentor\Reflection\DocBlock|null $docBlock DocBlock instance
      * @return array
@@ -195,7 +196,7 @@ class SchemaFactory
     /**
      * Returns key-value pair of property name => SchemaProperty
      *
-     * @param \MixerApi\Core\Model\Model $model Model
+     * @param \SwaggerBake\Lib\Model\Model $model Model
      * @return array<\SwaggerBake\Lib\OpenApi\SchemaProperty>
      * @throws \ReflectionException
      */
@@ -218,13 +219,16 @@ class SchemaFactory
     /**
      * Gets the Table classes Validator
      *
-     * @param \MixerApi\Core\Model\Model $model Model
+     * @param \SwaggerBake\Lib\Model\Model $model Model
      * @return \Cake\Validation\Validator
      */
     private function getValidator(Model $model): Validator
     {
         try {
-            $validator = $model->getTable()->validationDefault(new Validator());
+            $table = $model->getTable();
+            $validator = $table->validationDefault(
+                (new Validator())->setProvider(Table::VALIDATOR_PROVIDER_NAME, $table),
+            );
         } catch (Exception $e) {
             return new Validator();
         }

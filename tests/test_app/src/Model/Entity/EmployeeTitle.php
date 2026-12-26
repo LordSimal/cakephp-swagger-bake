@@ -21,7 +21,7 @@ class EmployeeTitle extends Entity
     /**
      * @inheritDoc
      */
-    protected array $_accessible = [
+    protected array $patchable = [
         'employee_id' => true,
         'title' => true,
         'from_date' => true,

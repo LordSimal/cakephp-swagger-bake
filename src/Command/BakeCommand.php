@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace SwaggerBake\Command;
 
 use Cake\Command\Command;
-use Cake\Console\Arguments;
-use Cake\Console\ConsoleIo;
+use Cake\Console\CommandFactoryInterface;
 use Cake\Console\ConsoleOptionParser;
 use SwaggerBake\Lib\Exception\SwaggerBakeRunTimeException;
 use SwaggerBake\Lib\Service\OpenApiBakerService;
@@ -22,9 +21,13 @@ class BakeCommand extends Command
 
     /**
      * @param \SwaggerBake\Lib\Service\OpenApiBakerService $service OpenApiBakerService
+     * @param \Cake\Console\CommandFactoryInterface|null $factory Creates further commands
      */
-    public function __construct(private readonly OpenApiBakerService $service)
-    {
+    public function __construct(
+        private readonly OpenApiBakerService $service,
+        ?CommandFactoryInterface $factory = null,
+    ) {
+        parent::__construct($factory);
     }
 
     /**
@@ -49,27 +52,27 @@ class BakeCommand extends Command
     /**
      * @inheritDoc
      */
-    public function execute(Arguments $args, ConsoleIo $io): void
+    public function execute(): void
     {
-        $this->loadConfig($args);
-        $io->out('Running...');
+        $this->loadConfig($this->args);
+        $this->io->out('Running...');
         $swagger = (new SwaggerFactory())->create();
 
         /** @var string $output */
-        $output = $args->getOption('output') ?? $swagger->getConfig()->getJson();
+        $output = $this->args->getOption('output') ?? $swagger->getConfig()->getJson();
         try {
             $result = $this->service->bake($swagger, $output);
-            $io->out("<success>Swagger File Created: $result</success>");
+            $this->io->out("<success>Swagger File Created: $result</success>");
 
             $warnings = $this->service->getWarnings();
             if (count($warnings) > 0) {
-                $io->out('<warning>' . count($warnings) . ' warning(s) were detected</warning>');
+                $this->io->out('<warning>' . count($warnings) . ' warning(s) were detected</warning>');
                 foreach ($warnings as $warning) {
-                    $io->out("<warning>$warning</warning>");
+                    $this->io->out("<warning>$warning</warning>");
                 }
             }
         } catch (SwaggerBakeRunTimeException $e) {
-            $io->out('<error>' . $e->getMessage() . '</error>');
+            $this->io->out('<error>' . $e->getMessage() . '</error>');
         }
     }
 }

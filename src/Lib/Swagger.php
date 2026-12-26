@@ -58,7 +58,7 @@ class Swagger
      * @return self
      * @throws \ReflectionException
      */
-    public function build(): Swagger
+    public function build(): self
     {
         // maps as objects keep empty maps (`{}`) apart from empty lists in schemas, which render as written
         $document = Yaml::parseFile($this->config->getYml(), Yaml::PARSE_OBJECT_FOR_MAP);
@@ -132,7 +132,7 @@ class Swagger
      * @param array $array openapi array
      * @return $this
      */
-    public function setArray(array $array)
+    public function setArray(array $array): static
     {
         $this->array = $array;
 

@@ -12,9 +12,9 @@ class OperationTest extends TestCase
 {
     private Operation $operation;
 
-    public function __construct(?string $name = null, array $data = [], $dataName = '')
+    public function setUp(): void
     {
-        parent::__construct($name, $data, $dataName);
+        parent::setUp();
         $this->operation = (new Operation('hello', 'get'));
     }
 

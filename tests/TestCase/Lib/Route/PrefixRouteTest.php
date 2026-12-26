@@ -30,7 +30,7 @@ class PrefixRouteTest extends TestCase
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
             $builder->resources('Departments');
-            $builder->resources('Departments', [
+            $builder->resources('Departments', options: [
                 'prefix' => 'Admin',
                 'path' => 'admin/departments',
                 'only' => ['index']

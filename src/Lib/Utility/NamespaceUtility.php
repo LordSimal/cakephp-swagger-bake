@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace SwaggerBake\Lib\Utility;
 
-use MixerApi\Core\Utility\NamespaceUtility as MixerApiNsUtil;
 use SwaggerBake\Lib\Configuration;
 
 /**
@@ -84,7 +83,7 @@ class NamespaceUtility
 
             $classes = array_merge(
                 $classes,
-                MixerApiNsUtil::findClasses($namespace),
+                ClassFinder::findClasses($namespace),
             );
         }
 

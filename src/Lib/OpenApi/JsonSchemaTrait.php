@@ -35,7 +35,7 @@ trait JsonSchemaTrait
      * @param string $title Title
      * @return $this
      */
-    public function setTitle(string $title)
+    public function setTitle(string $title): static
     {
         $this->title = $title;
 
@@ -54,7 +54,7 @@ trait JsonSchemaTrait
      * @param mixed $default Default
      * @return $this
      */
-    public function setDefault(mixed $default)
+    public function setDefault(mixed $default): static
     {
         $this->default = $default;
 
@@ -73,7 +73,7 @@ trait JsonSchemaTrait
      * @param bool $nullable Nullable
      * @return $this
      */
-    public function setNullable(bool $nullable)
+    public function setNullable(bool $nullable): static
     {
         $this->nullable = $nullable;
 
@@ -92,7 +92,7 @@ trait JsonSchemaTrait
      * @param bool $deprecated Deprecated
      * @return $this
      */
-    public function setDeprecated(bool $deprecated)
+    public function setDeprecated(bool $deprecated): static
     {
         $this->deprecated = $deprecated;
 
@@ -111,7 +111,7 @@ trait JsonSchemaTrait
      * @param float $multipleOf multipleOf
      * @return $this
      */
-    public function setMultipleOf(float $multipleOf)
+    public function setMultipleOf(float $multipleOf): static
     {
         $this->multipleOf = $multipleOf;
 
@@ -130,7 +130,7 @@ trait JsonSchemaTrait
      * @param float $maximum Maximum
      * @return $this
      */
-    public function setMaximum(float $maximum)
+    public function setMaximum(float $maximum): static
     {
         $this->maximum = $maximum;
 
@@ -149,7 +149,7 @@ trait JsonSchemaTrait
      * @param bool $exclusiveMaximum ExclusiveMaximum
      * @return $this
      */
-    public function setExclusiveMaximum(bool $exclusiveMaximum)
+    public function setExclusiveMaximum(bool $exclusiveMaximum): static
     {
         $this->exclusiveMaximum = $exclusiveMaximum;
 
@@ -168,7 +168,7 @@ trait JsonSchemaTrait
      * @param float $minimum Minimum
      * @return $this
      */
-    public function setMinimum(float $minimum)
+    public function setMinimum(float $minimum): static
     {
         $this->minimum = $minimum;
 
@@ -187,7 +187,7 @@ trait JsonSchemaTrait
      * @param bool $exclusiveMinimum Exclusive Minimum
      * @return $this
      */
-    public function setExclusiveMinimum(bool $exclusiveMinimum)
+    public function setExclusiveMinimum(bool $exclusiveMinimum): static
     {
         $this->exclusiveMinimum = $exclusiveMinimum;
 
@@ -206,7 +206,7 @@ trait JsonSchemaTrait
      * @param int $maxLength MaxLength
      * @return $this
      */
-    public function setMaxLength(int $maxLength)
+    public function setMaxLength(int $maxLength): static
     {
         $this->maxLength = $maxLength;
 
@@ -225,7 +225,7 @@ trait JsonSchemaTrait
      * @param int $minLength MinLength
      * @return $this
      */
-    public function setMinLength(int $minLength)
+    public function setMinLength(int $minLength): static
     {
         $this->minLength = $minLength;
 
@@ -244,7 +244,7 @@ trait JsonSchemaTrait
      * @param string $pattern Pattern
      * @return $this
      */
-    public function setPattern(string $pattern)
+    public function setPattern(string $pattern): static
     {
         $this->pattern = $pattern;
 
@@ -263,7 +263,7 @@ trait JsonSchemaTrait
      * @param int $maxItems MaxItems
      * @return $this
      */
-    public function setMaxItems(int $maxItems)
+    public function setMaxItems(int $maxItems): static
     {
         $this->maxItems = $maxItems;
 
@@ -282,7 +282,7 @@ trait JsonSchemaTrait
      * @param int $minItems MinItems
      * @return $this
      */
-    public function setMinItems(int $minItems)
+    public function setMinItems(int $minItems): static
     {
         $this->minItems = $minItems;
 
@@ -301,7 +301,7 @@ trait JsonSchemaTrait
      * @param bool $uniqueItems UniqueItems
      * @return $this
      */
-    public function setUniqueItems(bool $uniqueItems)
+    public function setUniqueItems(bool $uniqueItems): static
     {
         $this->uniqueItems = $uniqueItems;
 
@@ -320,7 +320,7 @@ trait JsonSchemaTrait
      * @param int $maxProperties MaxProperties
      * @return $this
      */
-    public function setMaxProperties(int $maxProperties)
+    public function setMaxProperties(int $maxProperties): static
     {
         $this->maxProperties = $maxProperties;
 
@@ -339,7 +339,7 @@ trait JsonSchemaTrait
      * @param int $minProperties MinProperties
      * @return $this
      */
-    public function setMinProperties(int $minProperties)
+    public function setMinProperties(int $minProperties): static
     {
         $this->minProperties = $minProperties;
 

@@ -4,8 +4,6 @@ declare(strict_types=1);
 namespace SwaggerBake\Command;
 
 use Cake\Command\Command;
-use Cake\Console\Arguments;
-use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
 use Cake\Routing\Router;
 use SwaggerBake\Lib\Configuration;
@@ -42,13 +40,13 @@ class RouteCommand extends Command
     /**
      * @inheritDoc
      */
-    public function execute(Arguments $args, ConsoleIo $io): void
+    public function execute(): void
     {
-        $this->loadConfig($args);
+        $this->loadConfig($this->args);
 
-        $io->hr();
-        $io->out('| SwaggerBake is checking your routes...');
-        $io->hr();
+        $this->io->hr();
+        $this->io->out('| SwaggerBake is checking your routes...');
+        $this->io->hr();
 
         $output = [
             ['Route name', 'URI template', 'Method(s)', 'Controller', 'Action', 'Plugin'],
@@ -56,7 +54,7 @@ class RouteCommand extends Command
 
         $config = new Configuration();
 
-        $prefix = $args->getOption('prefix');
+        $prefix = $this->args->getOption('prefix');
         if (!empty($prefix) && is_string($prefix)) {
             $config->setPrefix($prefix);
         }
@@ -66,10 +64,10 @@ class RouteCommand extends Command
         $routes = $routeScanner->getRoutes();
 
         if (empty($routes)) {
-            $io->out();
-            $io->warning("No routes were found for: $prefix");
-            $io->out('Have you added RESTful routes? Do you have models associated with those routes?');
-            $io->out();
+            $this->io->out();
+            $this->io->warning("No routes were found for: $prefix");
+            $this->io->out('Have you added RESTful routes? Do you have models associated with those routes?');
+            $this->io->out();
             $this->abort();
         }
 
@@ -84,6 +82,6 @@ class RouteCommand extends Command
             ];
         }
 
-        $io->helper('table')->output($output);
+        $this->io->helper('table')->output($output);
     }
 }

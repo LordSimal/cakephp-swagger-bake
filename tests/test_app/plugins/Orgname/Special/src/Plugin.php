@@ -44,7 +44,7 @@ class Plugin extends BasePlugin
             function (RouteBuilder $builder) {
                 // Add custom routes here
                 $builder->setExtensions(['json','xml']);
-                $builder->resources('My', ['only' => 'index']);
+                $builder->resources('My', options: ['only' => 'index']);
                 $builder->fallbacks();
             }
         );

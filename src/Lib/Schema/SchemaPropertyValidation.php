@@ -6,8 +6,8 @@ namespace SwaggerBake\Lib\Schema;
 use Cake\Validation\ValidationRule;
 use Cake\Validation\Validator;
 use Exception;
-use MixerApi\Core\Model\ModelProperty;
 use ReflectionFunction;
+use SwaggerBake\Lib\Model\ModelProperty;
 use SwaggerBake\Lib\OpenApi\SchemaProperty;
 
 /**
@@ -22,7 +22,7 @@ class SchemaPropertyValidation
     /**
      * @param \Cake\Validation\Validator $validator Validator
      * @param \SwaggerBake\Lib\OpenApi\SchemaProperty $schemaProperty SchemaProperty
-     * @param \MixerApi\Core\Model\ModelProperty|string $property Property
+     * @param \SwaggerBake\Lib\Model\ModelProperty|string $property Property
      */
     public function __construct(
         private Validator $validator,
@@ -71,13 +71,13 @@ class SchemaPropertyValidation
             return null;
         }
 
-        if (!empty($validationRule->get('on'))) {
+        if (!empty($validationRule->on)) {
             return null;
         }
 
-        $result = $validationRule->get('pass');
+        $result = $validationRule->pass;
 
-        if (!is_array($result) || empty($result)) {
+        if (empty($result)) {
             return null;
         }
 
@@ -99,7 +99,7 @@ class SchemaPropertyValidation
             return null;
         }
 
-        $result = $validationRule->get('rule');
+        $result = $validationRule->callable;
         try {
             $vars = (new ReflectionFunction($result))->getStaticVariables();
         } catch (Exception $e) {
@@ -117,7 +117,7 @@ class SchemaPropertyValidation
      * @see Validator::maxLength()
      * @return $this
      */
-    private function defineMaxLength()
+    private function defineMaxLength(): static
     {
         $result = $this->getValidationRuleValue('maxLength');
         if (!empty($result)) {
@@ -140,7 +140,7 @@ class SchemaPropertyValidation
      * @see Validator::isPresenceRequired()
      * @return $this
      */
-    private function defineRequired()
+    private function defineRequired(): static
     {
         $validationSet = $this->validator->field($this->propertyName);
         $isPresenceRequired = $validationSet->isPresenceRequired();
@@ -167,7 +167,7 @@ class SchemaPropertyValidation
      * @see Validator::minLength()
      * @return $this
      */
-    private function defineMinLength()
+    private function defineMinLength(): static
     {
         $result = $this->getValidationRuleValue('minLength');
         if (!empty($result)) {
@@ -190,7 +190,7 @@ class SchemaPropertyValidation
      * @see Validator::greaterThanOrEqual()
      * @return $this
      */
-    private function defineMinimum()
+    private function defineMinimum(): static
     {
         $result = $this->getValidationRuleValue('greaterThanOrEqual');
         if (!empty($result)) {
@@ -206,7 +206,7 @@ class SchemaPropertyValidation
      * @see Validator::greaterThan()
      * @return $this
      */
-    private function defineExclusiveMinimum()
+    private function defineExclusiveMinimum(): static
     {
         $result = $this->getValidationRuleValue('greaterThan');
         if (!empty($result)) {
@@ -222,7 +222,7 @@ class SchemaPropertyValidation
      * @see Validator::lessThanOrEqual()
      * @return $this
      */
-    private function defineMaximum()
+    private function defineMaximum(): static
     {
         $result = $this->getValidationRuleValue('lessThanOrEqual');
         if (!empty($result)) {
@@ -238,7 +238,7 @@ class SchemaPropertyValidation
      * @see Validator::lessThan()
      * @return $this
      */
-    private function defineExclusiveMaximum()
+    private function defineExclusiveMaximum(): static
     {
         $result = $this->getValidationRuleValue('lessThan');
         if (!empty($result)) {
@@ -254,7 +254,7 @@ class SchemaPropertyValidation
      * @see Validator::regex()
      * @return $this
      */
-    private function definePattern()
+    private function definePattern(): static
     {
         $result = $this->getValidationRuleValue('regex');
         if (!empty($result)) {
@@ -268,7 +268,7 @@ class SchemaPropertyValidation
      * @see Validator::inList()
      * @return $this
      */
-    private function defineEnum()
+    private function defineEnum(): static
     {
         $result = $this->getValidationRuleValue('inList');
         if (empty($result)) {
@@ -288,7 +288,7 @@ class SchemaPropertyValidation
      * @see Validator::hasAtLeast()
      * @return $this
      */
-    private function defineMinItems()
+    private function defineMinItems(): static
     {
         $result = $this->getValidationRuleValueFromClosure('hasAtLeast');
         if (is_int($result)) {
@@ -302,7 +302,7 @@ class SchemaPropertyValidation
      * @see Validator::hasAtMost()
      * @return $this
      */
-    private function defineMaxItems()
+    private function defineMaxItems(): static
     {
         $result = $this->getValidationRuleValueFromClosure('hasAtMost');
         if (is_int($result)) {
@@ -318,7 +318,7 @@ class SchemaPropertyValidation
      * @see ValidationSet::isEmptyAllowed()
      * @return $this
      */
-    private function assignMinLength()
+    private function assignMinLength(): static
     {
         if ($this->schemaProperty->isTypeScalar() === false) {
             return $this;

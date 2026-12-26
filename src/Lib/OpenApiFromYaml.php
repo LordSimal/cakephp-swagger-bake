@@ -27,7 +27,7 @@ class OpenApiFromYaml
         }
 
         $factory = new SchemaFromYamlFactory();
-        $definitions = $document?->components?->schemas ?? null;
+        $definitions = $document?->components->schemas ?? null;
 
         foreach ($array['components']['schemas'] as $name => $var) {
             $name = (string)$name;

@@ -114,7 +114,7 @@ class Schema implements JsonSerializable, SchemaInterface
      *  stay apart from empty lists. A boolean schema (OpenAPI 3.1) renders as written while unmodified.
      * @return $this
      */
-    public function setYamlDefinition(stdClass|bool $yamlDefinition)
+    public function setYamlDefinition(stdClass|bool $yamlDefinition): static
     {
         $this->yamlDefinition = is_bool($yamlDefinition) ? $yamlDefinition : JsonSchemaUtility::copy($yamlDefinition);
         $this->yamlSnapshot = JsonSchemaUtility::normalize($this->buildArray());
@@ -188,7 +188,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param mixed $value value
      * @return $this
      */
-    public function setVendorProperty(string $name, mixed $value)
+    public function setVendorProperty(string $name, mixed $value): static
     {
         $this->{$name} = $value;
 
@@ -216,7 +216,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param string|null $title Title
      * @return $this
      */
-    public function setTitle(?string $title)
+    public function setTitle(?string $title): static
     {
         $this->title = $title;
 
@@ -235,7 +235,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param array<string> $required Required
      * @return $this
      */
-    public function setRequired(array $required)
+    public function setRequired(array $required): static
     {
         $this->required = $required;
 
@@ -246,7 +246,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param string $propertyName Property name
      * @return $this
      */
-    public function pushRequired(string $propertyName)
+    public function pushRequired(string $propertyName): static
     {
         $this->required[$propertyName] = $propertyName;
 
@@ -267,7 +267,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param array<\SwaggerBake\Lib\OpenApi\Schema>|array<\SwaggerBake\Lib\OpenApi\SchemaProperty> $properties A mixed array of Schema and SchemaProperty
      * @return $this
      */
-    public function setProperties(array $properties)
+    public function setProperties(array $properties): static
     {
         $this->properties = [];
         foreach ($properties as $property) {
@@ -281,7 +281,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param \SwaggerBake\Lib\OpenApi\SchemaInterface $property instance of SchemaInterface
      * @return $this
      */
-    public function pushProperty(SchemaInterface $property)
+    public function pushProperty(SchemaInterface $property): static
     {
         $this->properties[$property->getName()] = $property;
 
@@ -307,7 +307,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param string $refEntity Reference YAML schema such as #/components/schema/MyEntity
      * @return $this
      */
-    public function setRefEntity(string $refEntity)
+    public function setRefEntity(string $refEntity): static
     {
         $this->refEntity = $refEntity;
 
@@ -326,7 +326,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param array $items Items
      * @return $this
      */
-    public function setItems(array $items)
+    public function setItems(array $items): static
     {
         $this->items = $items;
 
@@ -345,7 +345,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param array $oneOf One Of e.g. [['$ref' => '#']]
      * @return $this
      */
-    public function setOneOf(array $oneOf)
+    public function setOneOf(array $oneOf): static
     {
         $this->oneOf = $oneOf;
 
@@ -364,7 +364,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param array $anyOf Any Of e.g. [['$ref' => '#']]
      * @return $this
      */
-    public function setAnyOf(array $anyOf)
+    public function setAnyOf(array $anyOf): static
     {
         $this->anyOf = $anyOf;
 
@@ -383,7 +383,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param array $allOf All Of e.g. [['$ref' => '#']]
      * @return $this
      */
-    public function setAllOf(array $allOf)
+    public function setAllOf(array $allOf): static
     {
         $this->allOf = $allOf;
 
@@ -402,7 +402,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param array $not Not e.g. [['$ref' => '#']]
      * @return $this
      */
-    public function setNot(array $not)
+    public function setNot(array $not): static
     {
         $this->not = $not;
 
@@ -421,7 +421,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param \SwaggerBake\Lib\OpenApi\Xml|null $xml Xml
      * @return $this
      */
-    public function setXml(?Xml $xml)
+    public function setXml(?Xml $xml): static
     {
         $this->xml = $xml;
 
@@ -440,7 +440,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param int $visibility See OpenApiSchema class constants
      * @return $this
      */
-    public function setVisibility(int $visibility)
+    public function setVisibility(int $visibility): static
     {
         $this->visibility = $visibility;
 
@@ -459,7 +459,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param string|null $refPath the openapi ref location (e.g. #/components/schemas/Model)
      * @return $this
      */
-    public function setRefPath(?string $refPath)
+    public function setRefPath(?string $refPath): static
     {
         $this->refPath = $refPath;
 
@@ -478,7 +478,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param bool $isCustomSchema Is this a custom schema?
      * @return $this
      */
-    public function setIsCustomSchema(bool $isCustomSchema)
+    public function setIsCustomSchema(bool $isCustomSchema): static
     {
         $this->isCustomSchema = $isCustomSchema;
 
@@ -501,7 +501,7 @@ class Schema implements JsonSerializable, SchemaInterface
      * @param mixed|null $example An optional example of the schema
      * @return $this
      */
-    public function setExample(mixed $example)
+    public function setExample(mixed $example): static
     {
         $this->example = $example;
 

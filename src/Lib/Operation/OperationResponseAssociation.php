@@ -14,11 +14,11 @@ use Cake\ORM\Table;
 use Cake\ORM\TableRegistry;
 use Cake\Utility\Inflector;
 use InvalidArgumentException;
-use MixerApi\Core\Model\ModelFactory;
 use SwaggerBake\Lib\Attribute\OpenApiResponse;
 use SwaggerBake\Lib\Configuration;
 use SwaggerBake\Lib\Exception\SwaggerBakeRunTimeException;
 use SwaggerBake\Lib\Model\ModelDecorator;
+use SwaggerBake\Lib\Model\ModelFactory;
 use SwaggerBake\Lib\OpenApi\Schema;
 use SwaggerBake\Lib\OpenApi\SchemaInterface;
 use SwaggerBake\Lib\OpenApi\SchemaProperty;
@@ -133,7 +133,7 @@ class OperationResponseAssociation
         array $assoc,
         ?array $current = null,
     ): Schema {
-        $current = $current ?? array_slice($assoc, 0, 1);
+        $current ??= array_slice($assoc, 0, 1);
         try {
             $association = $table->getAssociation(implode('.', $current));
         } catch (InvalidArgumentException $e) {

@@ -4,8 +4,6 @@ declare(strict_types=1);
 namespace SwaggerBake\Command;
 
 use Cake\Command\Command;
-use Cake\Console\Arguments;
-use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
 use Cake\Routing\Router;
 use ReflectionClass;
@@ -46,17 +44,17 @@ class ModelCommand extends Command
     /**
      * @inheritDoc
      */
-    public function execute(Arguments $args, ConsoleIo $io): void
+    public function execute(): void
     {
-        $this->loadConfig($args);
+        $this->loadConfig($this->args);
 
-        $io->hr();
-        $io->out('| SwaggerBake is checking your models...');
-        $io->hr();
+        $this->io->hr();
+        $this->io->out('| SwaggerBake is checking your models...');
+        $this->io->hr();
 
         $config = new Configuration();
 
-        $prefix = $args->getOption('prefix');
+        $prefix = $this->args->getOption('prefix');
         if (!empty($prefix) && is_string($prefix)) {
             $config->setPrefix($prefix);
         }
@@ -66,10 +64,10 @@ class ModelCommand extends Command
         $models = $modelScanner->getModelDecorators();
 
         if (empty($models)) {
-            $io->out();
-            $io->warning('No models were found that are associated with: ' . $config->getPrefix());
-            $io->out('Have you added RESTful routes? Do you have models associated with those routes?');
-            $io->out();
+            $this->io->out();
+            $this->io->warning('No models were found that are associated with: ' . $config->getPrefix());
+            $this->io->out('Have you added RESTful routes? Do you have models associated with those routes?');
+            $this->io->out();
             $this->abort();
         }
 
@@ -88,7 +86,7 @@ class ModelCommand extends Command
         ];
 
         foreach ($models as $model) {
-            $io->out('- ' . (new ReflectionClass($model->getModel()->getEntity()))->getShortName());
+            $this->io->out('- ' . (new ReflectionClass($model->getModel()->getEntity()))->getShortName());
             $output = [$header];
             foreach ($model->getModel()->getProperties() as $property) {
                 $output[] = [
@@ -101,8 +99,8 @@ class ModelCommand extends Command
                     $property->isHidden() ? 'Y' : '',
                 ];
             }
-            $io->helper('table')->output($output);
-            $io->out("\r\n");
+            $this->io->helper('table')->output($output);
+            $this->io->out("\r\n");
         }
     }
 }

@@ -131,7 +131,7 @@ class Operation implements JsonSerializable
      * @param string $httpMethod Http method i.e. PUT, POST, PATCH, GET, DELETE
      * @return $this
      */
-    public function setHttpMethod(string $httpMethod)
+    public function setHttpMethod(string $httpMethod): static
     {
         $this->httpMethod = strtoupper($httpMethod);
         if (!in_array($this->httpMethod, Route::VALID_METHODS)) {
@@ -153,7 +153,7 @@ class Operation implements JsonSerializable
      * @param array<string> $tags An array of operation tags
      * @return $this
      */
-    public function setTags(array $tags)
+    public function setTags(array $tags): static
     {
         $this->tags = $tags;
 
@@ -172,7 +172,7 @@ class Operation implements JsonSerializable
      * @param string $operationId OpenAPI operationId
      * @return $this
      */
-    public function setOperationId(string $operationId)
+    public function setOperationId(string $operationId): static
     {
         $this->operationId = $operationId;
 
@@ -212,7 +212,7 @@ class Operation implements JsonSerializable
      * @param array<\SwaggerBake\Lib\OpenApi\Parameter> $parameters Array of Parameter objects
      * @return $this
      */
-    public function setParameters(array $parameters)
+    public function setParameters(array $parameters): static
     {
         $this->parameters = [];
         foreach ($parameters as $parameter) {
@@ -226,7 +226,7 @@ class Operation implements JsonSerializable
      * @param string $ref a ref string (e.g. '#/components/parameters/paginatorPage')
      * @return $this
      */
-    public function pushRefParameter(string $ref)
+    public function pushRefParameter(string $ref): static
     {
         $this->parameters[$ref] = ['$ref' => $ref];
 
@@ -237,7 +237,7 @@ class Operation implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\Parameter $parameter Parameter
      * @return $this
      */
-    public function pushParameter(Parameter $parameter)
+    public function pushParameter(Parameter $parameter): static
     {
         if (!empty($parameter->getRef())) {
             $name = preg_replace('/^\W/', '', str_replace('/', '-', $parameter->getRef()));
@@ -263,7 +263,7 @@ class Operation implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\RequestBody $requestBody RequestBody
      * @return $this
      */
-    public function setRequestBody(RequestBody $requestBody)
+    public function setRequestBody(RequestBody $requestBody): static
     {
         $this->requestBody = $requestBody;
 
@@ -291,7 +291,7 @@ class Operation implements JsonSerializable
      * @param array<\SwaggerBake\Lib\OpenApi\Response> $array Array of Response objects
      * @return $this
      */
-    public function setResponses(array $array)
+    public function setResponses(array $array): static
     {
         $this->responses = $array;
 
@@ -302,7 +302,7 @@ class Operation implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\Response $response Response
      * @return $this
      */
-    public function pushResponse(Response $response)
+    public function pushResponse(Response $response): static
     {
         $code = $response->getCode();
         $existingResponse = $this->getResponseByCode($response->getCode());
@@ -332,7 +332,7 @@ class Operation implements JsonSerializable
      * @param array<\SwaggerBake\Lib\OpenApi\PathSecurity> $pathSecurities Array of PathSecurity
      * @return $this
      */
-    public function setSecurity(array $pathSecurities)
+    public function setSecurity(array $pathSecurities): static
     {
         $this->security = [];
         foreach ($pathSecurities as $security) {
@@ -346,7 +346,7 @@ class Operation implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\PathSecurity $security PathSecurity
      * @return $this
      */
-    public function pushSecurity(PathSecurity $security)
+    public function pushSecurity(PathSecurity $security): static
     {
         $this->security[$security->getName()] = $security;
 
@@ -365,7 +365,7 @@ class Operation implements JsonSerializable
      * @param bool $deprecated Is deprecated?
      * @return $this
      */
-    public function setDeprecated(bool $deprecated)
+    public function setDeprecated(bool $deprecated): static
     {
         $this->isDeprecated = $deprecated;
 
@@ -384,7 +384,7 @@ class Operation implements JsonSerializable
      * @param \SwaggerBake\Lib\OpenApi\OperationExternalDoc $externalDoc OperationExternalDoc
      * @return $this
      */
-    public function setExternalDocs(OperationExternalDoc $externalDoc)
+    public function setExternalDocs(OperationExternalDoc $externalDoc): static
     {
         $this->externalDocs = $externalDoc;
 
@@ -403,7 +403,7 @@ class Operation implements JsonSerializable
      * @param ?string $summary Summary
      * @return $this
      */
-    public function setSummary(?string $summary)
+    public function setSummary(?string $summary): static
     {
         $this->summary = $summary;
 
@@ -422,7 +422,7 @@ class Operation implements JsonSerializable
      * @param ?string $description Description
      * @return $this
      */
-    public function setDescription(?string $description)
+    public function setDescription(?string $description): static
     {
         $this->description = $description;
 
@@ -441,7 +441,7 @@ class Operation implements JsonSerializable
      * @param int $sortOrder Where the operation appears in OpenAPI result
      * @return $this
      */
-    public function setSortOrder(int $sortOrder)
+    public function setSortOrder(int $sortOrder): static
     {
         $this->sortOrder = $sortOrder;
 

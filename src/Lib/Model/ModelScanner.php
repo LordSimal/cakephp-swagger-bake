@@ -9,15 +9,13 @@ use Cake\Datasource\ConnectionManager;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Table;
 use Exception;
-use MixerApi\Core\Model\Model;
-use MixerApi\Core\Model\ModelFactory;
-use MixerApi\Core\Utility\NamespaceUtility;
 use ReflectionClass;
 use SwaggerBake\Lib\Attribute\AttributeFactory;
 use SwaggerBake\Lib\Attribute\OpenApiSchema;
 use SwaggerBake\Lib\Configuration;
 use SwaggerBake\Lib\Route\RouteDecorator;
 use SwaggerBake\Lib\Route\RouteScanner;
+use SwaggerBake\Lib\Utility\ClassFinder;
 use UnexpectedValueException;
 
 /**
@@ -51,7 +49,7 @@ class ModelScanner
         $namespaces = $this->config->getNamespaces();
 
         foreach ($namespaces['tables'] as $tableNs) {
-            $tables = NamespaceUtility::findClasses($tableNs . 'Model\Table');
+            $tables = ClassFinder::findClasses($tableNs . 'Model\Table');
             foreach ($tables as $table) {
                 try {
                     if (!class_exists($table)) {
@@ -91,7 +89,7 @@ class ModelScanner
     /**
      * Finds the RouteDecorator (if any) associated with the Model, otherwise returns null.
      *
-     * @param \MixerApi\Core\Model\Model $model Model instance
+     * @param \SwaggerBake\Lib\Model\Model $model Model instance
      * @return \SwaggerBake\Lib\Route\RouteDecorator|null
      */
     private function findRouteDecoratorByModel(Model $model): ?RouteDecorator
@@ -118,7 +116,7 @@ class ModelScanner
     /**
      * Checks OpenApiSchema attribute to determine if this model visible to OpenAPI.
      *
-     * @param \MixerApi\Core\Model\Model $model Model instance
+     * @param \SwaggerBake\Lib\Model\Model $model Model instance
      * @param \SwaggerBake\Lib\Route\RouteDecorator|null $routeDecorator RouteDecorator instance
      * @return bool
      * @throws \ReflectionException
@@ -142,7 +140,7 @@ class ModelScanner
      * 2. See ModelScanner::routeHasModelFallback()
      *
      * @param \SwaggerBake\Lib\Route\RouteDecorator $routeDecorator RouteDecorator that will be checked
-     * @param \MixerApi\Core\Model\Model $model Model that will be searched for in the RouteDecorator
+     * @param \SwaggerBake\Lib\Model\Model $model Model that will be searched for in the RouteDecorator
      * @return bool
      * @throws \ReflectionException
      */
@@ -175,7 +173,7 @@ class ModelScanner
      *
      * @codeCoverageIgnore
      * @param \SwaggerBake\Lib\Route\RouteDecorator $routeDecorator RouteDecorator that will be checked
-     * @param \MixerApi\Core\Model\Model $model Model that will be searched for in the RouteDecorator
+     * @param \SwaggerBake\Lib\Model\Model $model Model that will be searched for in the RouteDecorator
      * @return bool
      * @throws \ReflectionException
      * @deprecated Consider for removal in future versions.

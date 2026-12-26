@@ -4,12 +4,11 @@ declare(strict_types=1);
 namespace SwaggerBake\Lib\Model;
 
 use Cake\Controller\Controller;
-use MixerApi\Core\Model\Model;
 
 class ModelDecorator
 {
     /**
-     * @param \MixerApi\Core\Model\Model $model Model instance
+     * @param \SwaggerBake\Lib\Model\Model $model Model instance
      * @param \Cake\Controller\Controller|null $controller Controller instance
      */
     public function __construct(
@@ -19,7 +18,7 @@ class ModelDecorator
     }
 
     /**
-     * @return \MixerApi\Core\Model\Model
+     * @return \SwaggerBake\Lib\Model\Model
      */
     public function getModel(): Model
     {

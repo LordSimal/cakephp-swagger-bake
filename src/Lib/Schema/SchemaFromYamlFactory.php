@@ -83,7 +83,7 @@ class SchemaFromYamlFactory
     {
         $factory = new SchemaPropertyFromYamlFactory();
         $properties = is_array($yml['properties'] ?? null) ? $yml['properties'] : [];
-        $propertyDefinitions = $definition?->properties ?? null;
+        $propertyDefinitions = $definition->properties ?? null;
 
         foreach ($properties as $propertyName => $propertyVar) {
             $propertyName = (string)$propertyName;

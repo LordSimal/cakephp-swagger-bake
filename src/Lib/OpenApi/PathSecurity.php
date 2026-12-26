@@ -56,7 +56,7 @@ class PathSecurity implements JsonSerializable
      * @param string $name Name
      * @return $this
      */
-    public function setName(string $name)
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -75,7 +75,7 @@ class PathSecurity implements JsonSerializable
      * @param array $scopes Security scopes
      * @return $this
      */
-    public function setScopes(array $scopes)
+    public function setScopes(array $scopes): static
     {
         $this->scopes = $scopes;
 

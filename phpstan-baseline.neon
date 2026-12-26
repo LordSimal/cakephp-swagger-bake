@@ -1,3 +1,79 @@
 parameters:
 	ignoreErrors:
-		- '/Dead catch - Exception is never thrown in the try block./'
+		-
+			message: '#^Property SwaggerBake\\Lib\\Attribute\\AbstractOpenApiParameter\:\:\$name on left side of \?\? is not nullable nor uninitialized\.$#'
+			identifier: nullCoalesce.initializedProperty
+			count: 1
+			path: src/Lib/Attribute/AbstractOpenApiParameter.php
+
+		-
+			message: '#^Property SwaggerBake\\Lib\\Attribute\\AbstractOpenApiParameter\:\:\$ref on left side of \?\? is not nullable nor uninitialized\.$#'
+			identifier: nullCoalesce.initializedProperty
+			count: 1
+			path: src/Lib/Attribute/AbstractOpenApiParameter.php
+
+		-
+			message: '#^Property SwaggerBake\\Lib\\Attribute\\AbstractSchemaProperty\:\:\$enum on left side of \?\? is not nullable nor uninitialized\.$#'
+			identifier: nullCoalesce.initializedProperty
+			count: 1
+			path: src/Lib/Attribute/AbstractSchemaProperty.php
+
+		-
+			message: '#^Property SwaggerBake\\Lib\\Attribute\\AbstractSchemaProperty\:\:\$items on left side of \?\? is not nullable nor uninitialized\.$#'
+			identifier: nullCoalesce.initializedProperty
+			count: 1
+			path: src/Lib/Attribute/AbstractSchemaProperty.php
+
+		-
+			message: '#^Call to an undefined method Cake\\Datasource\\ConnectionInterface\:\:getSchemaCollection\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Lib/Model/ModelFactory.php
+
+		-
+			message: '#^Property SwaggerBake\\Lib\\Model\\ModelProperty\:\:\$validationSet \(Cake\\Validation\\ValidationSet\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Lib/Model/ModelProperty.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Cake\\Controller\\Controller and ''fetchTable'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Lib/Model/ModelScanner.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Lib/Operation/OperationQueryParameter.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Cake\\Controller\\Controller and ''fetchTable'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Lib/Operation/OperationResponseAssociation.php
+
+		-
+			message: '#^Property SwaggerBake\\Lib\\Route\\RouteDecorator\:\:\$name \(string\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Lib/Route/RouteDecorator.php
+
+		-
+			message: '#^Property SwaggerBake\\Lib\\Route\\RouteDecorator\:\:\$template \(string\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Lib/Route/RouteDecorator.php
+
+		-
+			message: '#^Dead catch \- Exception is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: src/Lib/Schema/SchemaFactory.php
+
+		-
+			message: '#^Property SwaggerBake\\Lib\\Attribute\\OpenApiSchema\:\:\$visibility \(int\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: src/Lib/Schema/SchemaFactory.php

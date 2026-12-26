@@ -72,7 +72,7 @@ class Xml implements JsonSerializable
      * @param string $name Name
      * @return $this
      */
-    public function setName(string $name)
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -91,7 +91,7 @@ class Xml implements JsonSerializable
      * @param string|null $namespace XML namespace
      * @return $this
      */
-    public function setNamespace(?string $namespace)
+    public function setNamespace(?string $namespace): static
     {
         $this->namespace = $namespace;
 
@@ -110,7 +110,7 @@ class Xml implements JsonSerializable
      * @param string|null $prefix Prefix
      * @return $this
      */
-    public function setPrefix(?string $prefix)
+    public function setPrefix(?string $prefix): static
     {
         $this->prefix = $prefix;
 
@@ -129,7 +129,7 @@ class Xml implements JsonSerializable
      * @param bool|null $attribute Attribute
      * @return $this
      */
-    public function setAttribute(?bool $attribute)
+    public function setAttribute(?bool $attribute): static
     {
         $this->attribute = $attribute;
 
@@ -148,7 +148,7 @@ class Xml implements JsonSerializable
      * @param bool|null $wrapped Wrapped
      * @return $this
      */
-    public function setWrapped(?bool $wrapped)
+    public function setWrapped(?bool $wrapped): static
     {
         $this->wrapped = $wrapped;
 

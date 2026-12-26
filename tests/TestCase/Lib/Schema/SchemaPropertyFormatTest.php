@@ -4,7 +4,7 @@ namespace SwaggerBake\Test\TestCase\Lib;
 
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Validator;
-use MixerApi\Core\Model\ModelProperty;
+use SwaggerBake\Lib\Model\ModelProperty;
 use SwaggerBake\Lib\OpenApi\SchemaProperty;
 use SwaggerBake\Lib\Schema\SchemaPropertyFormat;
 

@@ -12,7 +12,7 @@ use SwaggerBake\Lib\Attribute\OpenApiSchemaProperty;
 #[OpenApiSchemaProperty(name: 'email', format: 'email')]
 class TestForm extends Form
 {
-    protected function _buildSchema(Schema $schema): Schema
+    protected function buildSchema(Schema $schema): Schema
     {
         return $schema
             ->addField('name', 'string')
@@ -31,7 +31,7 @@ class TestForm extends Form
         return $validator;
     }
 
-    protected function _execute(array $data): bool
+    protected function process(array $data): bool
     {
         return true;
     }

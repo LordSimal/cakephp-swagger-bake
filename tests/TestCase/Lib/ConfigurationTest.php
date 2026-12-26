@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace SwaggerBake\Test\TestCase\Lib;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use LogicException;
@@ -50,9 +51,7 @@ class ConfigurationTest extends TestCase
         $this->expectExceptionMessageMatches('/must be defined in your/');
     }
 
-    /**
-     * @dataProvider dataProviderInvalidConfig
-     */
+    #[DataProvider('dataProviderInvalidConfig')]
     public function test_invalid_configs_should_throw_exceptions_with_invalid_data(
         string $property,
         mixed $value,

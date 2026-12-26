@@ -7,8 +7,8 @@ use Cake\Controller\Controller;
 use Cake\Core\Configure;
 use Cake\Routing\Route\Route;
 use Cake\Utility\Inflector;
-use MixerApi\Core\Model\Model;
 use ReflectionClass;
+use SwaggerBake\Lib\Model\Model;
 
 /**
  * Decorates \Cake\Routing\Route\Route
@@ -74,7 +74,7 @@ class RouteDecorator
     /**
      * The model this route is associated with.
      *
-     * @var \MixerApi\Core\Model\Model|null
+     * @var \SwaggerBake\Lib\Model\Model|null
      */
     private ?Model $model = null;
 
@@ -122,7 +122,7 @@ class RouteDecorator
      * @param \Cake\Routing\Route\Route $route Route
      * @return $this
      */
-    public function setRoute(Route $route)
+    public function setRoute(Route $route): static
     {
         $this->route = $route;
 
@@ -141,7 +141,7 @@ class RouteDecorator
      * @param string $name Name of the route
      * @return $this
      */
-    public function setName(string $name)
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -160,7 +160,7 @@ class RouteDecorator
      * @param mixed $prefix The routing prefix, for example "Admin" when controller is in App\Controller\Admin
      * @return $this
      */
-    public function setPrefix(mixed $prefix)
+    public function setPrefix(mixed $prefix): static
     {
         $this->prefix = $prefix;
 
@@ -179,7 +179,7 @@ class RouteDecorator
      * @param string|null $plugin Name of the plugin this route is associated with
      * @return $this
      */
-    public function setPlugin(?string $plugin)
+    public function setPlugin(?string $plugin): static
     {
         $this->plugin = $plugin;
 
@@ -198,7 +198,7 @@ class RouteDecorator
      * @param string|null $controller Name of the Controller this route is associated with
      * @return $this
      */
-    public function setController(?string $controller)
+    public function setController(?string $controller): static
     {
         $this->controller = $controller;
 
@@ -217,7 +217,7 @@ class RouteDecorator
      * @param string|null $action The controller method
      * @return $this
      */
-    public function setAction(?string $action)
+    public function setAction(?string $action): static
     {
         $this->action = $action;
 
@@ -236,7 +236,7 @@ class RouteDecorator
      * @param array $methods HTTP methods
      * @return $this
      */
-    public function setMethods(array $methods)
+    public function setMethods(array $methods): static
     {
         $this->methods = array_map('strtoupper', $methods);
 
@@ -255,7 +255,7 @@ class RouteDecorator
      * @param string $template The templated route
      * @return $this
      */
-    public function setTemplate(string $template)
+    public function setTemplate(string $template): static
     {
         $this->template = $template;
 
@@ -274,7 +274,7 @@ class RouteDecorator
      * @param string $controllerFqn controller fqn
      * @return $this
      */
-    public function setControllerFqn(string $controllerFqn)
+    public function setControllerFqn(string $controllerFqn): static
     {
         $this->controllerFqn = $controllerFqn;
 
@@ -282,7 +282,7 @@ class RouteDecorator
     }
 
     /**
-     * @return \MixerApi\Core\Model\Model|null
+     * @return \SwaggerBake\Lib\Model\Model|null
      */
     public function getModel(): ?Model
     {
@@ -290,10 +290,10 @@ class RouteDecorator
     }
 
     /**
-     * @param \MixerApi\Core\Model\Model|null $model The model associated with this route
+     * @param \SwaggerBake\Lib\Model\Model|null $model The model associated with this route
      * @return $this
      */
-    public function setModel(?Model $model)
+    public function setModel(?Model $model): static
     {
         $this->model = $model;
 

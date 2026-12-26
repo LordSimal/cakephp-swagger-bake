@@ -37,7 +37,7 @@ class YamlSchemaTest extends TestCase
         parent::setUp();
         Router::createRouteBuilder('/')->scope('/', function (RouteBuilder $builder) {
             $builder->setExtensions(['json']);
-            $builder->resources('Employees', ['only' => ['create']]);
+            $builder->resources('Employees', options: ['only' => ['create']]);
         });
 
         $config = new Configuration([

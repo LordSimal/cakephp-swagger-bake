@@ -158,7 +158,7 @@ class Configuration
      * @param string $prefix The base prefix for your API, e.g. `/` or `/api/`
      * @return $this
      */
-    public function setPrefix(string $prefix)
+    public function setPrefix(string $prefix): static
     {
         $this->throwInvalidArgExceptionIfPrefixInvalid(
             $prefix,
@@ -182,7 +182,7 @@ class Configuration
      * @param string $yml A base Swagger YML file, see example in assets (e.g. `/config/swagger.yml`).
      * @return $this
      */
-    public function setYml(string $yml)
+    public function setYml(string $yml): static
     {
         $message = 'Generally this value should be placed in your projects webroot directory.';
 
@@ -224,7 +224,7 @@ class Configuration
      * @param string $json Web accessible file path the JSON file is written to (e.g. `/webroot/swagger.json`).
      * @return $this
      */
-    public function setJson(string $json)
+    public function setJson(string $json): static
     {
         $message = 'Generally this value should be placed in your projects webroot directory.';
 
@@ -268,7 +268,7 @@ class Configuration
      * @param string|null $webPath The URL browsers will use to access the JSON file (e.g. `/swagger.json`).
      * @return $this
      */
-    public function setWebPath(?string $webPath)
+    public function setWebPath(?string $webPath): static
     {
         $this->throwInvalidArgExceptionIfPrefixInvalid(
             $webPath,
@@ -294,7 +294,7 @@ class Configuration
      * @param string $docType Valid types are swagger and redoc
      * @return $this
      */
-    public function setDocType(string $docType)
+    public function setDocType(string $docType): static
     {
         $docType = strtolower($docType);
         $allowed = ['swagger','redoc'];
@@ -320,7 +320,7 @@ class Configuration
      * @param bool $hotReload Should OpenAPI be reloaded when the SwaggerBake::index route is called.
      * @return $this
      */
-    public function setHotReload(bool $hotReload)
+    public function setHotReload(bool $hotReload): static
     {
         $this->hotReload = $hotReload;
 
@@ -339,7 +339,7 @@ class Configuration
      * @param bool $convertSchemaDialect Render schemas in the syntax of the declared `openapi` version.
      * @return $this
      */
-    public function setConvertSchemaDialect(bool $convertSchemaDialect)
+    public function setConvertSchemaDialect(bool $convertSchemaDialect): static
     {
         $this->convertSchemaDialect = $convertSchemaDialect;
 
@@ -359,7 +359,7 @@ class Configuration
      *  `#/components/Schema/Exception` then the argument should be: Exception
      * @return $this
      */
-    public function setExceptionSchema(string $exceptionSchema)
+    public function setExceptionSchema(string $exceptionSchema): static
     {
         $this->exceptionSchema = $exceptionSchema;
 
@@ -384,7 +384,7 @@ class Configuration
      *  may exist in a plugin namespace etc
      * @return $this
      */
-    public function setNamespaces(array $namespaces)
+    public function setNamespaces(array $namespaces): static
     {
         $this->namespaces = $namespaces;
 
@@ -449,7 +449,7 @@ class Configuration
      * @param array<string> $requestAccepts The requested mimetypes accepted by your API.
      * @return $this
      */
-    public function setRequestAccepts(array $requestAccepts)
+    public function setRequestAccepts(array $requestAccepts): static
     {
         $this->requestAccepts = $requestAccepts;
 
@@ -468,7 +468,7 @@ class Configuration
      * @param array<string> $responseContentTypes The mimetypes your API responds with.
      * @return $this
      */
-    public function setResponseContentTypes(array $responseContentTypes)
+    public function setResponseContentTypes(array $responseContentTypes): static
     {
         $this->responseContentTypes = $responseContentTypes;
 
@@ -488,7 +488,7 @@ class Configuration
      * @link https://www.php.net/manual/en/function.json-encode.php
      * @return $this
      */
-    public function setJsonOptions(int $jsonOptions)
+    public function setJsonOptions(int $jsonOptions): static
     {
         $this->jsonOptions = $jsonOptions;
 
@@ -507,7 +507,7 @@ class Configuration
      * @param string $connectionName Connection name to use when loading tables for building schemas from models.
      * @return $this
      */
-    public function setConnectionName(string $connectionName)
+    public function setConnectionName(string $connectionName): static
     {
         $configuredConnections = ConnectionManager::configured();
 
@@ -538,7 +538,7 @@ class Configuration
      * @param array<string> $editActionMethods Valid types are POST, PUT, and PATCH.
      * @return $this
      */
-    public function setEditActionMethods(array $editActionMethods)
+    public function setEditActionMethods(array $editActionMethods): static
     {
         $methods = ['POST', 'PUT', 'PATCH'];
         $results = array_filter($editActionMethods, function ($method) use ($methods) {
